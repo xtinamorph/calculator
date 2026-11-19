@@ -20,7 +20,8 @@ function operate(num1,operator,num2){
 
 let digits = document.querySelectorAll(".digit")
 let screen = document.querySelector(".screen");
-//let operators = document.querySelectorAll(".operator");
+let equals = document.getElementById("equals");
+
 
 digits.forEach((digit) => {
     digit.addEventListener('click', () => {
@@ -38,20 +39,25 @@ const operators = {
     divide: (a,b) => a/b,
     multiply: (a,b) => a * b,
     subtract: (a,b) => a - b,
-    add: (operator) => operator = add(),
+    add: (a,b) => a + b,
 };
 document.getElementById("operators").addEventListener("click", (event) => {
  const btn = event.target;
  if(!btn.matches('button')) return; 
  if(btn.dataset.operator !== undefined) {
-    chooseOperator(btn.dataset.operator)
+    const changeLater = btn.dataset.operator
+    if(operators[changeLater]) {
+        operator = operators[changeLater]
+    }
     screen.textContent += ` ${btn.textContent}`;
+    console.log(operator);
  }
  }); 
 
- function chooseOperator(op) {
-     operator = op 
-    //get code below to work
-  //  screen.textContent += ` ${operator}`
- }; 
-// console.log(operator);
+
+equals.addEventListener("click", () => {
+let result = operate(num1,operator,num2);
+console.log(operator)
+
+//return result
+})
