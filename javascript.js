@@ -9,44 +9,49 @@ function multiply(a,b) {
 }; 
 function divide(a,b) {
     return a/b
-};
+}; 
 
 let num1 = []
 let operator 
-let num2
+let num2 = []
 function operate(num1,operator,num2){
    return operator(num1,num2);
 };
-/*const one = document.getElementById("one");
-const two = document.getElementById("two");
-const three = document.getElementById("three");
-const four = document.getElementById("four");
-const five = document.getElementById("five");
-const six = document.getElementById("six");
-const seven = document.getElementById("seven");
-const eight = document.getElementById("eight");
-const nine = document.getElementById("nine");
-const zero = document.getElementById("zero"); */
 
 let digits = document.querySelectorAll(".digit")
 let screen = document.querySelector(".screen");
-
-
-one.addEventListener('click' , () => {
-    console.log(one.textContent);
-});
-
+//let operators = document.querySelectorAll(".operator");
 
 digits.forEach((digit) => {
     digit.addEventListener('click', () => {
-        console.log(digit.textContent);
-      //  let num1 = digit.textContent;
+        if (operator == undefined) {
       num1.push(digit.textContent);
-        console.log(`num 1 = ${num1}`);
     screen.textContent = num1.join("");
+    } else {
+        num2.push(digit.textContent);
+        screen.textContent += ` ${num2.join("")}`;
+    }
     });
 });
 
-function updateNumOne() {
-    //start here
-}
+const operators = {
+    divide: (a,b) => a/b,
+    multiply: (a,b) => a * b,
+    subtract: (a,b) => a - b,
+    add: (operator) => operator = add(),
+};
+document.getElementById("operators").addEventListener("click", (event) => {
+ const btn = event.target;
+ if(!btn.matches('button')) return; 
+ if(btn.dataset.operator !== undefined) {
+    chooseOperator(btn.dataset.operator)
+    screen.textContent += ` ${btn.textContent}`;
+ }
+ }); 
+
+ function chooseOperator(op) {
+     operator = op 
+    //get code below to work
+  //  screen.textContent += ` ${operator}`
+ }; 
+// console.log(operator);
