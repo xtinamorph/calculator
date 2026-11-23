@@ -1,20 +1,19 @@
-function add(a,b) {
-    return a + b
+const operators = {
+    divide: (a,b) => a/b,
+    multiply: (a,b) => a * b,
+    subtract: (a,b) => a - b,
+    add: (a,b) => a + b,
 };
-function subtract(a,b) {
-    return a - b
-};
-function multiply(a,b) {
-    return a * b
-}; 
-function divide(a,b) {
-    return a/b
-}; 
 
 let num1 = []
 let operator 
 let num2 = []
+let oldOperator
+let result
+
 function operate(num1,operator,num2){
+    num1 = +num1.join("");
+    num2 = +num2.join("");
    return operator(num1,num2);
 };
 
@@ -28,36 +27,39 @@ digits.forEach((digit) => {
         if (operator == undefined) {
       num1.push(digit.textContent);
     screen.textContent = num1.join("");
-    } else {
+     
+    } else if (operator !== undefined) {
         num2.push(digit.textContent);
-        screen.textContent += ` ${num2.join("")}`;
+        let why = parseFloat(num2);
+        screen.append(` ${why}`);
     }
     });
 });
 
-const operators = {
-    divide: (a,b) => a/b,
-    multiply: (a,b) => a * b,
-    subtract: (a,b) => a - b,
-    add: (a,b) => a + b,
-};
 document.getElementById("operators").addEventListener("click", (event) => {
- const btn = event.target;
+ let btn = event.target;
  if(!btn.matches('button')) return; 
- if(btn.dataset.operator !== undefined) {
-    const changeLater = btn.dataset.operator
-    if(operators[changeLater]) {
-        operator = operators[changeLater]
-    }
-    screen.textContent += ` ${btn.textContent}`;
-    console.log(operator);
- }
+  let changeLater = btn.dataset.operator
+if(operators[changeLater] && operator == undefined && num2.length == 0) {
+    operator = operators[changeLater];
+    oldOperator = operator;
+     screen.textContent += ` ${btn.textContent}`;
+    };
+if (operator !== undefined && num2.length !== 0 && result == undefined) {
+    newResult = operate(num1,oldOperator,num2);
+    num2 = [];
+    num1 = [newResult]; 
+    operator = operators[changeLater];
+    screen.textContent = `${num1} ${btn.textContent}`;
+    };
+ 
  }); 
 
 
 equals.addEventListener("click", () => {
-let result = operate(num1,operator,num2);
-console.log(operator)
-
-//return result
+result = operate(num1,operator,num2);
+num1 = [result];
+num2 = []
+operator = undefined;
+screen.textContent = result
 })
