@@ -21,6 +21,8 @@ let digits = document.querySelectorAll(".digit")
 let last = document.querySelector(".last");
 let current = document.querySelector(".current");
 let equals = document.getElementById("equals");
+let clear = document.getElementById("clear");
+let deleteItem = document.getElementById("delete")
 
 
 digits.forEach((digit) => {
@@ -41,7 +43,7 @@ document.getElementById("operators").addEventListener("click", (event) => {
  let btn = event.target;
  if(!btn.matches('button')) return; 
   let changeLater = btn.dataset.operator
-if(operators[changeLater] && operator == undefined && num2.length == 0) {
+if(operators[changeLater] && num2.length == 0) {
     operator = operators[changeLater];
     oldOperator = operator;
      last.textContent = `${num1.join("")} ${btn.textContent}`;
@@ -56,13 +58,37 @@ if (operator !== undefined && num2.length !== 0 && result == undefined) {
  
  }); 
 
-
 equals.addEventListener("click", () => {
 result = operate(num1,operator,num2);
-let test = num2.join("");
+let secondNum = num2.join("");
 num1 = [result];
 num2 = []
 operator = undefined;
 current.textContent = result
-last.textContent += ` ${test} =`
-})
+last.textContent += ` ${secondNum} =`
+}); 
+
+clear.addEventListener("click", () => {
+    num1 = [];
+    num2 = [];
+    operator = undefined; 
+    current.textContent = 0;
+    last.textContent = '';
+});
+
+deleteItem.addEventListener("click", () => {
+    if (num2.length !== 0) {
+        num2 = num2.slice(0,-1);
+        current.textContent = num2.join("")
+    } else if (operator !== undefined && num2.length == 0) {
+        operator = undefined 
+        current.textContent = num1.join("")
+        last.textContent = ''
+    } else if (operator == undefined) {
+        num1 = num1.slice(0,-1);
+        current.textContent = num1.join("");
+    } if (num1.length == 0) {
+        current.textContent = "0"
+    }
+});
+
