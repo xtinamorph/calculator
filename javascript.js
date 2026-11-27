@@ -18,7 +18,8 @@ function operate(num1,operator,num2){
 };
 
 let digits = document.querySelectorAll(".digit")
-let screen = document.querySelector(".screen");
+let last = document.querySelector(".last");
+let current = document.querySelector(".current");
 let equals = document.getElementById("equals");
 
 
@@ -26,12 +27,12 @@ digits.forEach((digit) => {
     digit.addEventListener('click', () => {
         if (operator == undefined) {
       num1.push(digit.textContent);
-    screen.textContent = num1.join("");
+    current.textContent = num1.join("");
      
     } else if (operator !== undefined) {
         num2.push(digit.textContent);
-        let why = parseFloat(num2);
-        screen.append(` ${why}`);
+        current.textContent = num2.join("");
+        //fix this code. figure out why its not working
     }
     });
 });
@@ -43,14 +44,14 @@ document.getElementById("operators").addEventListener("click", (event) => {
 if(operators[changeLater] && operator == undefined && num2.length == 0) {
     operator = operators[changeLater];
     oldOperator = operator;
-     screen.textContent += ` ${btn.textContent}`;
+     last.textContent = `${num1.join("")} ${btn.textContent}`;
     };
 if (operator !== undefined && num2.length !== 0 && result == undefined) {
     newResult = operate(num1,oldOperator,num2);
     num2 = [];
     num1 = [newResult]; 
     operator = operators[changeLater];
-    screen.textContent = `${num1} ${btn.textContent}`;
+    last.textContent = `${num1} ${btn.textContent}`;
     };
  
  }); 
@@ -58,8 +59,10 @@ if (operator !== undefined && num2.length !== 0 && result == undefined) {
 
 equals.addEventListener("click", () => {
 result = operate(num1,operator,num2);
+let test = num2.join("");
 num1 = [result];
 num2 = []
 operator = undefined;
-screen.textContent = result
+current.textContent = result
+last.textContent += ` ${test} =`
 })
