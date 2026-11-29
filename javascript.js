@@ -34,7 +34,11 @@ digits.forEach((digit) => {
     } else if (operator !== undefined) {
         num2.push(digit.textContent);
         current.textContent = num2.join("");
-        //fix this code. figure out why its not working
+    }if (result !== undefined && operator == undefined) {
+        num1 = []
+        result = undefined
+        num1.push(digit.textContent);
+        current.textContent = num1.join("");
     }
     });
 });
@@ -42,29 +46,36 @@ digits.forEach((digit) => {
 document.getElementById("operators").addEventListener("click", (event) => {
  let btn = event.target;
  if(!btn.matches('button')) return; 
-  let changeLater = btn.dataset.operator
-if(operators[changeLater] && num2.length == 0) {
-    operator = operators[changeLater];
+  let operatorChoice = btn.dataset.operator
+if(operators[operatorChoice] && num2.length == 0) {
+    operator = operators[operatorChoice];
     oldOperator = operator;
-     last.textContent = `${num1.join("")} ${btn.textContent}`;
+    let numOne = Number(num1.join("")).toFixed(2);
+     last.textContent = `${Number(numOne)} ${btn.textContent}`;
     };
 if (operator !== undefined && num2.length !== 0 && result == undefined) {
     newResult = operate(num1,oldOperator,num2);
+    if (result = Infinity) {
+    alert('WARNING! Number too large');
+};
     num2 = [];
     num1 = [newResult]; 
-    operator = operators[changeLater];
-    last.textContent = `${num1} ${btn.textContent}`;
+    operator = operators[operatorChoice];
+    last.textContent = `${newResult.toFixed(2)} ${btn.textContent}`;
     };
  
  }); 
 
 equals.addEventListener("click", () => {
 result = operate(num1,operator,num2);
+if (result = Infinity) {
+    alert('WARNING! Number too large');
+};
 let secondNum = num2.join("");
 num1 = [result];
 num2 = []
 operator = undefined;
-current.textContent = result
+current.textContent = Number(result.toFixed(2));
 last.textContent += ` ${secondNum} =`
 }); 
 
