@@ -30,7 +30,6 @@ digits.forEach((digit) => {
         if (operator == undefined) {
       num1.push(digit.textContent);
     current.textContent = num1.join("");
-     
     } else if (operator !== undefined) {
         num2.push(digit.textContent);
         current.textContent = num2.join("");
@@ -39,7 +38,7 @@ digits.forEach((digit) => {
         result = undefined
         num1.push(digit.textContent);
         current.textContent = num1.join("");
-    }
+    } 
     });
 });
 
@@ -55,22 +54,33 @@ if(operators[operatorChoice] && num2.length == 0) {
     };
 if (operator !== undefined && num2.length !== 0 && result == undefined) {
     newResult = operate(num1,oldOperator,num2);
-    if (result = Infinity) {
+    if (newResult == Infinity) {
     alert('WARNING! Number too large');
 };
     num2 = [];
     num1 = [newResult]; 
     operator = operators[operatorChoice];
-    last.textContent = `${newResult.toFixed(2)} ${btn.textContent}`;
+    last.textContent = `${Number(newResult.toFixed(2))} ${btn.textContent}`;
     };
  
  }); 
-
+ function appendDecimal(){
+    if (operator == undefined && !num1.includes('.')){
+        num1.push('.')
+        current.textContent = num1.join("")
+    }else if(operator !== undefined && !num2.includes('.')){
+        num2.push('.')
+        current.textContent = num2.join("")
+    }else return
+ }; 
+document.getElementById("decimal").addEventListener("click", () => {
+    appendDecimal();
+});
 equals.addEventListener("click", () => {
 result = operate(num1,operator,num2);
-if (result = Infinity) {
+if (result == Infinity) {
     alert('WARNING! Number too large');
-};
+}; 
 let secondNum = num2.join("");
 num1 = [result];
 num2 = []
