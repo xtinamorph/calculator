@@ -1,1 +1,95 @@
+@import url('https://fonts.cdnfonts.com/css/digital-7-mono');
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgb(136, 209, 255);
+} 
+.header {
+    height: 100px;
+}
+button {
+    padding: 18px;
+    border-radius: 30px;
+    color: aliceblue;
+    font-size: 22px;
+    font-weight: 550;
+    border: none;
+    box-shadow: 5px 6px 6px 0px black;
+    font-family: 'Courier New', Courier, monospace;
+}
+button:active {
+    transform: scale(0.96);
+}
+.calculator {
+    background-color: rgb(30, 30, 30);
+    padding: 20px;
+    border-radius: 15px;
+    width: 300px;
+}
+.screen {
+    background-color: rgb(82, 82, 82);
+    color: aliceblue;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    font-family: 'Digital-7 Mono', sans-serif;
+}
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.delete,
+.container {
+    display: flex;
+    gap: 10px;
+}
+.delete button {
+    background-color: rgb(33, 120, 178);
+    flex: 1; 
+}
+.delete button:hover {
+    background-color: rgb(208, 156, 52);
+}
+.numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.numbers button {
+   flex: 0 0 calc(33.3333% - (20px/3));
+   box-sizing: border-box;
+   background-color: rgb(0, 81, 135);
+}
+.numbers button:hover {
+    background-color: rgb(224, 146, 29);
+}
 
+#operators {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+} 
+#operators button {
+    background-color: rgb(0, 132, 184);
+}
+#operators button:hover {
+    background-color: rgb(230, 169, 78);
+}
+#equals {
+    background-color: rgb(0, 33, 142);
+}
+#equals:hover {
+    background-color: rgb(169, 122, 29);
+}
+.current {
+    height: 30px;
+    text-align: end;
+    font-size: 30px;
+}
+.last {
+    height: 20px;
+    text-align: end;
+    font-size: 20px;
+}

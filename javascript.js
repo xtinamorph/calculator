@@ -27,6 +27,7 @@ let deleteItem = document.getElementById("delete")
 
 digits.forEach((digit) => {
     digit.addEventListener('click', () => {
+        if(current.textContent == '0'&& digit.textContent == '0') {return}
         if (operator == undefined) {
       num1 += (digit.textContent);
     current.textContent = num1;
@@ -38,7 +39,7 @@ digits.forEach((digit) => {
         result = undefined
         num1 += (digit.textContent);
         current.textContent = num1;
-    } 
+    }
     });
 });
 
@@ -46,7 +47,7 @@ document.getElementById("operators").addEventListener("click", (event) => {
  let btn = event.target;
  if(!btn.matches('button')) return; 
   let operatorChoice = btn.dataset.operator
-if(operators[operatorChoice] && num2 == '') {
+if(operators[operatorChoice] && num2 == '' && num1 !== '') {
     operator = operators[operatorChoice];
     oldOperator = operator;
     let numOne = Number(num1).toFixed(2);
@@ -55,7 +56,7 @@ if(operators[operatorChoice] && num2 == '') {
 if (operator !== undefined && num2 !== '' && result == undefined) {
     newResult = operate(num1,oldOperator,num2);
     if (newResult == Infinity) {
-    alert('WARNING! Number too large');
+   return alert('WARNING! Cannot divide by zero!');
 };
     num2 = '';
     num1 = newResult; 
@@ -66,12 +67,14 @@ if (operator !== undefined && num2 !== '' && result == undefined) {
  }); 
  function appendDecimal(){
     if (operator == undefined && !num1.includes('.')){
+        if (num1 == '') {num1 = '0'};
         num1 += '.';
         current.textContent = num1;
     }else if(operator !== undefined && !num2.includes('.')){
+        if (num2 == ''){num2 = '0'}
         num2 += '.';
         current.textContent = num2;
-    }else return
+    } else return;
  }; 
 document.getElementById("decimal").addEventListener("click", () => {
     appendDecimal();
@@ -80,7 +83,8 @@ document.getElementById("decimal").addEventListener("click", () => {
 equals.addEventListener("click", () => {
 result = operate(num1,operator,num2);
 if (result == Infinity) {
-    alert('WARNING! Number too large');
+   return alert('WARNING! Cannot divide by zero!');
+    
 }; 
 let secondNum = num2;
 num1 = result;
