@@ -87,7 +87,7 @@ if (result == Infinity) {
     
 }; 
 let secondNum = num2;
-num1 = result;
+num1 = `${result}`;
 num2 = ''
 operator = undefined;
 current.textContent = Number(result.toFixed(2));
